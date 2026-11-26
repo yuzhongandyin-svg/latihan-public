@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#2458d3">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>AI Latihan Soal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="logo">AI</div><div><b>AI Latihan Soal</b><small>Asisten belajar mandiri</small></div></header>
+<main class="wrap">
+  <section class="intro"><span class="pill">MODE LATIHAN</span><h1>Belajar dengan bantuan AI</h1><p>Impor bank soal HTML, pilih pertanyaan yang ingin dipelajari, lalu minta AI menjelaskan jawabannya.</p></section>
+  <section class="card">
+    <h2>1. Impor bank soal HTML</h2>
+    <input id="htmlFile" type="file" accept=".html,.htm,text/html">
+    <p id="fileStatus" class="hint">File diproses di perangkat. Tidak diunggah sebagai file mentah.</p>
+    <label for="question">Pertanyaan</label>
+    <textarea id="question" rows="5" placeholder="Pilih atau tempel satu pertanyaan di sini..."></textarea>
+    <label for="choices">Pilihan jawaban (opsional)</label>
+    <textarea id="choices" rows="4" placeholder="A. ...&#10;B. ...&#10;C. ...&#10;D. ..."></textarea>
+    <button id="askButton">Analisis dan jelaskan</button>
+    <p id="status" class="status" role="status"></p>
+  </section>
+  <section class="card"><h2>2. Pembahasan AI</h2><div id="result" class="result muted">Hasil analisis akan muncul di sini.</div></section>
+  <p class="footnote">Gunakan untuk latihan mandiri dan memahami materi. Ikuti aturan sekolah saat ujian berlangsung.</p>
+</main>
+<script src="config.js"></script><script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(console.error));
+}
+</script>
+</body></html>
